@@ -58,6 +58,7 @@ import { UserNotification } from './notifications/user-notification.entity';
             username: config.get<string>('DB_USER') ?? 'postgres',
             password: config.get<string>('DB_PASS') ?? '',
             database: config.get<string>('DB_NAME') ?? 'calenda',
+            schema: config.get<string>('DB_SCHEMA') ?? 'public',
             entities: [
               User,
               Event,
