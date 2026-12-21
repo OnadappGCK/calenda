@@ -6,7 +6,7 @@
           @if (viewMode === 'week') {
             <button class="iconBtn" type="button" (click)="prevPeriod()" [attr.aria-label]="i18n.t('calendar.previous')">‹</button>
           }
-          <div class="weekTitle">
+          <div class="weekTitle" [class.dayTitle]="viewMode==='day'">
             <div class="weekMain">{{ weekLabel() }}</div>
             <div class="weekSub">{{ selectedDateObj() | date: 'EEEE d MMMM':undefined:dateLocale() }}</div>
           </div>
@@ -16,7 +16,8 @@
         </div>
 
         <label class="field datePick topDatePick">
-          <input type="date" [(ngModel)]="selectedDate" name="selectedDate" (change)="onDateChange()" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18"/></svg>
+          <input type="date" aria-label="Date" [(ngModel)]="selectedDate" name="selectedDate" (change)="onDateChange()" />
         </label>
       </div>
 
@@ -27,6 +28,7 @@
         </div>
 
         <div class="topRight">
+          <div class="quickActions">
           <button class="btn" type="button" (click)="toggleFilters()">{{ i18n.t('calendar.filters') }}</button>
 
           <button class="iconBtn" type="button" (click)="reload()" [attr.aria-label]="i18n.t('calendar.refresh')">↻</button>
@@ -34,6 +36,7 @@
             <button class="iconBtn" type="button" (click)="toggleFavoris()" [attr.aria-label]="i18n.t('calendar.favorites')">♥</button>
           }
 
+          </div>
           <div class="toggle">
             <button class="toggleBtn" type="button" [class.active]="viewMode==='week'" (click)="setViewMode('week')">
               {{ i18n.t('calendar.week') }}
@@ -44,11 +47,11 @@
           </div>
 
           <button
-            class="btn btnPrimary proposeBtn"
+            class="btn btnPrimary proposeBtn" [attr.aria-label]="i18n.t('calendar.proposeEvent')"
             type="button"
             (click)="openPropose()"
           >
-            {{ i18n.t('calendar.proposeEvent') }}
+            <span class="longLabel">{{ i18n.t('calendar.proposeEvent') }}</span><span class="shortLabel">+ {{ i18n.t('calendar.proposeShort') }}</span>
           </button>
         </div>
       </div>
@@ -592,9 +595,9 @@
         Contact <span class="formOptional">(optionnel)</span>
         <textarea rows="2" [(ngModel)]="newContact" name="newContact" placeholder="Email, téléphone, site web…"></textarea>
       </label>
-      <label class="span2 checkbox">
+      <label class="span2 checkLine">
         <input type="checkbox" [(ngModel)]="newIsOwner" name="newIsOwner" />
-        {{ i18n.t('eventDetail.isOwner') }}
+        <span>{{ i18n.t('eventDetail.isOwner') }}</span>
       </label>
     </div>
 
@@ -622,7 +625,7 @@
 
       <label class="field">
         Date
-        <input type="date" [(ngModel)]="selectedDate" name="selectedDateFilter" (change)="onDateChange()" />
+          <input type="date" aria-label="Date" [(ngModel)]="selectedDate" name="selectedDateFilter" (change)="onDateChange()" />
       </label>
 
       <label class="field">
@@ -694,9 +697,9 @@
         <input type="text" [(ngModel)]="q" name="q" />
       </label>
 
-      <label class="field">
-        <span>Favoris</span>
+      <label class="checkLine">
         <input type="checkbox" [checked]="favoris" (change)="onFavorisFilterChange($event)" />
+        <span>{{ i18n.t('calendar.favorites') }}</span>
       </label>
 
       @if (isAdmin()) {

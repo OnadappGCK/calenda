@@ -139,6 +139,16 @@ export class AdminPendingPage implements OnInit {
   readonly confirm = signal<null | { action: 'validate' | 'delete'; ids: string[]; title: string; count: number }>(null);
   readonly showMerge = signal<boolean>(false);
 
+  readonly automationOpen = signal(false);
+  automation = {
+    name: '', city: '', url: '', frequency: '12', ai: true, changed: true,
+    discover: true, limit: 2, budget: 20, review: true
+  };
+  resetScan() {
+    this.mergePreview.set(null);
+    this.mergeApply.set(null);
+  }
+
   readonly mergeSourcesList = MERGE_SOURCES;
   mergeSource: MergeSourceId = 'MARTIGUES_TOURISME';
 
@@ -490,6 +500,9 @@ export class AdminPendingPage implements OnInit {
     this.mergeLoading.set(true);
     try {
       const toDeleteIds = (preview.toDelete ?? []).map((e) => e.id);
+      if (toDeleteIds.length && !window.confirm(
+        'Cet import supprimera ' + toDeleteIds.length + ' événement(s) absent(s) du scan. Un scan partiel peut être incomplet. Confirmer les suppressions et appliquer ?'
+      )) return;
       const res =
         this.mergeSource === 'MARTIGUES_TOURISME'
           ? await this.adminService.applyMergeMartigues({ urls: preview.urls, toDeleteIds }).toPromise()

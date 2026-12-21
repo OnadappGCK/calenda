@@ -1731,8 +1731,8 @@ export class CalendarPage implements OnInit, AfterViewInit, OnDestroy {
 
     const available = Math.max(0, schedulerHeight - headH - spacerH - nightH);
     const px = Math.floor(available / slots);
-    // Fit-first: never force a minimum that would make the timeline overflow.
-    const fitted = Math.min(42, Math.max(6, px));
+    // Keep half-hour labels readable on small screens; the grid scrolls vertically.
+    const fitted = Math.min(42, Math.max(22, px));
 
     const prev = this.slotPx();
     this.slotPx.set(fitted);

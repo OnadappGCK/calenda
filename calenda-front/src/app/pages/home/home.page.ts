@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { API_BASE_URL } from '../../core/api.config';
 import { EventsService, EventDto } from '../../core/events.service';
 import { NewsService, NewsDto } from '../../core/news.service';
-import { categoryColor, normalizeCategory, resolveEventImageUrl, tagIcon } from '../../core/event-ui';
+import { categoryBadgeText, categoryColor, normalizeCategory, resolveEventImageUrl, tagIcon } from '../../core/event-ui';
 import { EventImgFallbackDirective } from '../../shared/event-img-fallback.directive';
 import { I18nService } from '../../core/i18n.service';
 
@@ -92,6 +92,7 @@ export class HomePage implements OnInit, OnDestroy {
     return items[this.normalizedFeaturedIndex()] ?? null;
   });
 
+  protected readonly categoryBadgeText = categoryBadgeText;
   protected readonly categoryColor = categoryColor;
   protected readonly tagIcon = tagIcon;
   protected readonly resolveEventImageUrl = resolveEventImageUrl;

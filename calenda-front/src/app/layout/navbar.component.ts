@@ -1,5 +1,5 @@
 import { Component, HostListener, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../core/auth.service';
 import { AdminService } from '../core/admin.service';
 import { NotificationsService, NotificationDto } from '../core/notifications.service';
@@ -9,7 +9,7 @@ import { LanguageCode } from '../core/i18n.types';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
@@ -18,6 +18,14 @@ import { LanguageCode } from '../core/i18n.types';
  * Affiche l'état de connexion et (si admin) le badge du nombre d'événements en attente.
  */
 export class NavbarComponent implements OnInit, OnDestroy {
+  protected readonly mobileOpen = signal(false);
+
+  @HostListener('document:keydown.escape')
+  protected closeMenus() {
+    this.mobileOpen.set(false);
+    this.onDocumentClick();
+  }
+
   protected readonly auth = inject(AuthService);
   private readonly adminService = inject(AdminService);
   private readonly notificationsService = inject(NotificationsService);
@@ -120,6 +128,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   @HostListener('document:click')
   protected onDocumentClick() {
+    this.mobileOpen.set(false);
     this.languageMenuOpen.set(false);
     this.notifMenuOpen.set(false);
   }
