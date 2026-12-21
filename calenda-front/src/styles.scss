@@ -90,167 +90,11 @@ a {
 }
 
 app-calendar-page {
-  /*
-   * Calendar sizing variables (used by calendar.page.scss)
-   * Responsive behavior is implemented by overriding these values with breakpoints.
-   */
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  max-width: 100%;
-  overflow-x: hidden;
-
-  --cal-topbar-gap: 0.35rem;
-  --cal-topbar-padding: 0.35rem;
-  --cal-topbar-radius: 0.75rem;
-
-  --cal-week-main-size: 0.68rem;
-  --cal-week-sub-size: 0.58rem;
-
-  --cal-icon-size: 28px;
-  --cal-btn-font: 0.74rem;
-  --cal-btn-pad-y: 0.22rem;
-  --cal-btn-pad-x: 0.4rem;
-  --cal-date-height: 28px;
-  --cal-date-font: 0.74rem;
-  --cal-date-width: 135px;
-
-  --cal-toggle-font: 0.66rem;
-  --cal-toggle-pad-y: 0.16rem;
-  --cal-toggle-pad-x: 0.4rem;
-
-  --cal-chips-gap: 0.25rem;
-  --cal-chips-margin-y: 0.22rem;
-  --cal-chip-font: 0.62rem;
-  --cal-chip-pad-y: 0.1rem;
-  --cal-chip-pad-x: 0.32rem;
-  --cal-chip-gap: 0.22rem;
-
-  --cal-dayhead-height: 40px;
-  --cal-dayhead-padding: 0.16rem;
-  --cal-daylabel-font: 0.6rem;
-}
-
-@media screen and (max-width: 900px) {
-  app-calendar-page {
-    --cal-icon-size: 26px;
-    --cal-btn-font: 0.7rem;
-    --cal-date-width: 125px;
-    --cal-week-main-size: 0.66rem;
-    --cal-week-sub-size: 0.56rem;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  app-calendar-page {
-    --cal-topbar-gap: 0.25rem;
-    --cal-topbar-padding: 0.28rem;
-    --cal-btn-font: 0.68rem;
-    --cal-date-font: 0.68rem;
-    --cal-toggle-font: 0.64rem;
-    --cal-chip-font: 0.6rem;
-    --cal-daylabel-font: 0.56rem;
-    --cal-dayhead-height: 36px;
-    --cal-dayhead-padding: 0.12rem;
-  }
-}
-
-app-calendar-page .calendarContainer {
-  max-width: 100%;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  padding: 0.6rem;
-  overflow-x: hidden;
-}
-
-app-calendar-page .calendarViewport {
-  flex: 0 0 auto;
-  min-height: 0;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-app-calendar-page .scheduler {
-  margin-top: 0.25rem;
-  flex: 1 1 auto;
-  min-height: 0;
-  min-width: 0;
-  max-width: 100%;
-}
-
-app-calendar-page .schedScroll {
-  height: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-@media screen and (max-width: 600px) {
-  app-calendar-page .schedGrid:not(.dayOnly) {
-    grid-template-columns: 40px repeat(7, minmax(0, 1fr));
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .dayHead {
-    padding: 0.2rem;
-    min-height: 40px;
-    gap: 0.05rem;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .dayNameFull,
-  app-calendar-page .schedGrid:not(.dayOnly) .dayDateFull {
-    display: none;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .dayNameShort,
-  app-calendar-page .schedGrid:not(.dayOnly) .dayDateShort {
-    display: block;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .dayName,
-  app-calendar-page .schedGrid:not(.dayOnly) .dayDate {
-    white-space: nowrap;
-    word-break: normal;
-    line-height: 1;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .dayName {
-    font-size: 0.6rem;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .dayDate {
-    font-size: 0.58rem;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .timeCell {
-    font-size: 0.54rem;
-    padding: 1px 1px 0;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .eventBlock {
-    padding: 0.18rem 0.22rem;
-    border-radius: 0.5rem;
-    font-size: 0.56rem;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .eventBlock .eventTitle {
-    font-size: 0.6rem;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .eventBlock .eventMeta:last-child {
-    display: none;
-  }
-
-  app-calendar-page .schedGrid:not(.dayOnly) .nightBtn {
-    font-size: 0.6rem;
-  }
+  display:block;
+  min-width:0;
+  --cal-topbar-radius:18px;
+  --cal-dayhead-padding:6px;
+  --cal-chip-gap:6px;
 }
 
 .badge {
@@ -316,4 +160,108 @@ textarea {
   height: auto;
   border-radius: 0.6rem;
   margin: 0.5rem 0;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url('/assets/fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --nav-height:76px;
+  --gold:#f4af15;
+  --bronze:#875500;
+  --bg-app:#f6f8fb;
+  --text-1:#121933;
+  --surface-2:#eef2f8;
+  --surface-3:#cbd4e2;
+  --brand-primary:#875500;
+  --brand-accent:#a96b00;
+  --cal-grid-bg:#fff;
+}
+body.theme-dark {
+  --bg-app:#091429;
+  --bronze:#ffc857;
+  --brand-primary:#ffcb60;
+  --brand-accent:#efab20;
+  --cal-grid-bg:#0d1d35;
+}
+body {font:500 1rem/1.5 Manrope,system-ui,sans-serif}
+button,input,textarea,select {font:inherit;color:inherit;min-width:0}
+button,a {touch-action:manipulation}
+button:enabled {cursor:pointer}
+.btn {min-height:44px;font-size:.94rem;justify-content:center;font-weight:700;line-height:1.35;text-align:center;transition:background .15s,border-color .15s}
+.btn:hover {border-color:var(--gold)}
+.btn.btnPrimary {background:var(--gold);color:#121933}
+.btn.btnPrimary:hover {background:#ffc443}
+input,textarea,select {max-width:100%;accent-color:var(--gold)}
+:focus-visible {outline:3px solid var(--bronze);outline-offset:3px}
+h1,h2,h3 {letter-spacing:-.035em;line-height:1.22}
+.container {width:100%;padding:clamp(16px,3vw,40px)}
+.container h1 {font-weight:800;font-size:clamp(1.7rem,3vw,2.4rem)}
+body:has(.modalBackdrop,.calWeeklyBackdrop,.sideBackdrop){overflow:hidden}
+body main.page .modal,body main.page .calWeeklyModal {
+  border-radius:22px;background:var(--surface-1);padding:clamp(18px,3vw,32px);overscroll-behavior:contain;
+  box-shadow:0 24px 80px #06173333;overflow-wrap:anywhere;
+}
+body .modal h2{margin-top:0}
+body .modal :is(label,.field,.grid>*,.actions),.editForm .field {min-width:0}
+body .modal :is(input:not([type=checkbox],[type=radio]),select,textarea),.editForm :is(input:not([type=checkbox],[type=radio]),select,textarea){
+  width:100%;font-size:1rem;min-height:46px;color:var(--text-1);background:var(--bg-app);border:1px solid var(--border-2);border-radius:11px;padding:10px;
+}
+body .modal :is(.grid,.slotRowForm) label {display:grid;gap:6px;font-size:.91rem;font-weight:650}
+body .modal .formDivider {font-size:1rem;color:var(--bronze);letter-spacing:0;text-transform:none;border-top:1px solid var(--border-1);padding:16px 0 6px;margin-top:18px}
+body .modal .actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+body .modal .actions .btn {flex:1}
+body .modal .imgPreviewImg{max-height:180px;object-fit:contain}
+.ql-toolbar.ql-snow,.ql-container.ql-snow{border-color:var(--border-2)}
+.ql-toolbar.ql-snow{border-radius:10px 10px 0 0;background:var(--surface-2)}
+.ql-container.ql-snow{font:inherit;border-radius:0 0 10px 10px}
+.ql-editor.ql-blank:before,.ql-snow .ql-picker {color:var(--text-muted-3)}
+.theme-dark .ql-snow .ql-stroke{stroke:var(--text-1)}
+.theme-dark .ql-snow .ql-fill{fill:var(--text-1)}
+.theme-dark .ql-snow .ql-picker-options{background:var(--surface-1)}
+app-news-page .item {padding:clamp(16px,3vw,32px);border-radius:22px;margin-bottom:16px}
+app-news-page .itemImg {height:clamp(170px,30vw,350px)}
+app-news-page .newsContent {font-size:1rem;line-height:1.75;overflow-wrap:anywhere}
+app-news-page .pager{justify-content:center;flex-wrap:wrap}
+app-news-page .modal .field{margin-bottom:14px}
+app-news-page .ql-editor{min-height:180px}
+app-news-page .modal quill-editor{display:block;width:100%;max-width:100%}
+@media(max-width:1020px){:root{--nav-height:64px}}
+@media(max-width:680px){
+  body main.page .modal,body main.page .calWeeklyModal {
+    inset:auto 0 0;transform:none;width:100%;max-width:100%;max-height:94dvh;
+    overflow:auto;border-radius:22px 22px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom));
+  }
+  body .modal .actions {position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--surface-1);padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border-1);z-index:3}
+  body .modal .slotRowForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+  body .slotRowForm .btnRemoveSlot{min-height:46px}
+  body .modal .slotFormActions,body .slotsHeader,body .slotsHeaderActions,body .titleActions,body .itemActions,body .slotGroupHeader{flex-wrap:wrap;gap:8px}
+  body .editForm .grid,body .editForm .slotGroupEdit{grid-template-columns:minmax(0,1fr)}
+  body .modal .btn,body .editForm .btnSmall{min-height:44px;white-space:normal}
+  body .field input,body .field select,body .field textarea{font-size:1rem}
+  .ql-snow.ql-toolbar button{width:35px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;scroll-behavior:auto!important;animation-duration:0s!important}}
+
+/* Keep the label and its checkbox together in the event and filter grids. */
+app-calendar-page .modal .grid label.checkLine {
+  display:flex;
+  align-items:center;
+  align-self:end;
+  gap:10px;
+  min-height:46px;
+  cursor:pointer;
+  line-height:1.4;
+  input[type="checkbox"] {
+    flex:0 0 20px;
+    width:20px;
+    height:20px;
+    margin:0;
+    padding:0;
+    cursor:pointer;
+    accent-color:var(--gold);
+  }
 }

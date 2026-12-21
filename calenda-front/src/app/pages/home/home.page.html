@@ -1,32 +1,32 @@
 <div class="heroTop">
   <div class="heroText">
-    <h1>Calenda</h1>
+    <div class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Martigues &amp; Côte Bleue</div>
+    <h1>{{ i18n.t('home.headline') }}<br><em>Côte Bleue</em></h1>
     <p>{{ i18n.t('home.tagline') }}</p>
     <div class="heroActions">
-      <a class="btn btnPrimary" routerLink="/calendar">{{ i18n.t('home.openCalendar') }}</a>
-      <a class="btn" routerLink="/calendar" [state]="{ openPropose: true }">{{ i18n.t('calendar.proposeEvent') }}</a>
+      <a class="btn btnPrimary" routerLink="/calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/></svg>{{ i18n.t('home.openCalendar') }}</a>
+      <a class="btn" routerLink="/calendar" [state]="{ openPropose: true }"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>{{ i18n.t('calendar.proposeEvent') }}</a>
     </div>
   </div>
 </div>
 
+@if (currentFeatured()) {
 <section class="homeBand homeBandBase waveTopOnly">
   <div class="container pageContent">
-    <h2 class="sectionTitle">{{ i18n.t('home.featured') }}</h2>
+    <h2 class="sectionTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4ZM20 2v4m-2-2h4"/></svg>{{ i18n.t('home.featured') }}</h2>
 
-    @if (!currentFeatured()) {
-      <div class="empty">{{ i18n.t('home.noFeatured') }}</div>
-    } @else {
-      <div class="carousel">
+
+      <div class="carousel" [class.single]="featured().length === 1">
         <button class="navBtn" type="button" (click)="prevFeatured()" [attr.aria-label]="i18n.t('home.previous')">‹</button>
 
         <div class="slide">
-          <div class="media">
+          <a class="media" [routerLink]="['/events', currentFeatured()!.id]">
             <img class="mediaImg" [src]="featuredImageUrl(currentFeatured()!)" [appEventImgFallback]="currentFeatured()!.categorie" [eventSeed]="currentFeatured()!.id" alt="" loading="lazy" />
-          </div>
+          </a>
 
           <div class="panel">
             <div class="panelHeader">
-              <span class="cat">{{ translateCategory(currentFeatured()!.categorie) }}</span>
+              <span class="cat" [style.backgroundColor]="categoryColor(currentFeatured()!.categorie)" [style.color]="categoryBadgeText(currentFeatured()!.categorie)">{{ translateCategory(currentFeatured()!.categorie) }}</span>
               <span class="catIcon">
                 @for (t of (currentFeatured()!.caracteristiques ?? []).slice(0, 3); track t) {
                   <span style="margin-left: 4px;">{{ tagIcon(t) }}</span>
@@ -55,7 +55,7 @@
         <button class="navBtn" type="button" (click)="nextFeatured()" [attr.aria-label]="i18n.t('home.next')">›</button>
       </div>
 
-      <div class="dots" [attr.aria-label]="i18n.t('home.carouselNav')">
+      <div class="dots" [hidden]="featured().length < 2" [attr.aria-label]="i18n.t('home.carouselNav')">
         @for (e of featured(); track e.id; let i = $index) {
           <button
             class="dot"
@@ -66,29 +66,29 @@
           ></button>
         }
       </div>
-    }
   </div>
 </section>
+}
 
 <section class="homeBand homeBandTaupe waveTopOnly">
   <div class="container pageContent">
     <div class="sortieSectionWrap">
-      <h2 class="sectionTitle">💡 {{ i18n.t('home.sortieTitle') }}</h2>
+      <h2 class="sectionTitle">{{ i18n.t('home.sortieTitle') }}</h2>
       <div class="sortieButtons">
         <a class="sortieBtn" routerLink="/places" [queryParams]="{ type: 'RESTAURANT' }">
-          <span class="sortieBtnIcon">🍽️</span>
+          <span class="sortieBtnIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v5a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-3 1-5 5-5 10h5"/></svg></span>
           <span>{{ i18n.t('home.sortieEat') }}</span>
         </a>
         <a class="sortieBtn" routerLink="/places" [queryParams]="{ type: 'SORTIE' }">
-          <span class="sortieBtnIcon">🎭</span>
+          <span class="sortieBtnIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span>
           <span>{{ i18n.t('home.sortieOut') }}</span>
         </a>
         <a class="sortieBtn" routerLink="/places" [queryParams]="{ type: 'BAR' }">
-          <span class="sortieBtnIcon">🍸</span>
+          <span class="sortieBtnIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-9 10zM12 14v7M8 21h8M7 8h10"/></svg></span>
           <span>{{ i18n.t('home.sortieDrink') }}</span>
         </a>
         <a class="sortieBtn" routerLink="/places" [queryParams]="{ type: 'ACTIVITE' }">
-          <span class="sortieBtnIcon">🏃</span>
+          <span class="sortieBtnIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 9 5l5 10 3-6 5 10zM7 10l3 1 2-1"/></svg></span>
           <span>{{ i18n.t('home.sortieActive') }}</span>
         </a>
       </div>
@@ -106,14 +106,14 @@
               <span class="categoryRowBar" [style.background]="categoryColor($any(entry[0]))"></span>
               <h3 class="categoryRowTitle">{{ translateCategory(entry[0]) }}</h3>
             </div>
-            <div class="categoryRowNav">
+            <div class="categoryRowNav" [class.single]="entry[1].length === 1">
               <button class="rowNavBtn prev" type="button" (click)="rowScroll.scrollLeft -= rowScroll.offsetWidth * 0.8" aria-label="Précédent"><span class="rowNavIcon">‹</span></button>
               <div class="categoryScroll" #rowScroll>
                 @for (ev of entry[1]; track ev.id) {
                   <a class="eventCard" [routerLink]="['/events', ev.id]">
                     <img class="eventCardImg" [src]="resolveEventImageUrl(ev.categorie, ev.imageUrl, ev.id)" [appEventImgFallback]="ev.categorie" [eventSeed]="ev.id" alt="" loading="lazy" />
                     <div class="eventCardOverlay">
-                      <span class="eventCardCat" [style.background]="categoryColor($any(ev.categorie))">{{ translateCategory(ev.categorie) }}</span>
+                      <span class="eventCardCat" [style.backgroundColor]="categoryColor(ev.categorie)" [style.color]="categoryBadgeText(ev.categorie)">{{ translateCategory(ev.categorie) }}</span>
                       <div class="eventCardTitle">{{ ev.titre }}</div>
                       <div class="eventCardMeta">{{ ev.ville }} · {{ ev.dateDebut | date: 'dd/MM/yy' }}</div>
                     </div>
@@ -136,7 +136,8 @@
   </div>
 </section>
 
-<section class="homeBand homeBandBase homeBandLast">
+@if (news().length) {
+<section class="homeBand homeBandBase waveTopOnly homeBandLast">
   <div class="container pageContent">
     <div class="newsHeader">
       <h2 class="sectionTitle">{{ i18n.t('home.news') }}</h2>
@@ -148,7 +149,7 @@
     } @else {
       <div class="newsGrid">
         @for (n of news().slice(0, 3); track n.id) {
-          <article class="newsCard" routerLink="/news">
+          <a class="newsCard" routerLink="/news">
             @if (newsImageUrl(n.image)) {
               <div class="newsCardImg" [style.background-image]="'url(' + newsImageUrl(n.image) + ')'"></div>
             } @else {
@@ -157,11 +158,13 @@
             <div class="newsCardBody">
               <div class="newsCardMeta">{{ n.datePublication | date }}</div>
               <div class="newsCardTitle">{{ n.titre }}</div>
-              <div class="newsCardText">{{ n.texte }}</div>
+              <div class="newsCardText" [innerHTML]="n.texte"></div>
             </div>
-          </article>
+          </a>
         }
       </div>
     }
   </div>
 </section>
+
+}

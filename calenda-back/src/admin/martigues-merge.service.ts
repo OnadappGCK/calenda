@@ -1,3 +1,4 @@
+import { PreviewCache } from './preview-cache';
 import { normalizePhone } from './merge-utils';
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -80,6 +81,7 @@ export class MartiguesMergeService {
     ville: 'Martigues',
     lieu: 'merge',
   };
+  private readonly previewCache = new PreviewCache<ReturnType<MartiguesMergeService['parseDetailResult']>>();
   private mergeOrganizerId: string | null = null;
 
   constructor(
@@ -193,6 +195,7 @@ export class MartiguesMergeService {
 
     for (const sourceUrl of uniqueUrls) {
       try {
+        this.previewCache.take(sourceUrl); // Explicit scans always refresh.
         const detailHtml = await this.fetchHtml(sourceUrl);
         const parsedRes = this.parseDetailResult(sourceUrl, detailHtml);
         const detail = parsedRes.detail;
@@ -254,6 +257,7 @@ export class MartiguesMergeService {
           },
         });
 
+        this.previewCache.put(sourceUrl, parsedRes);
         if (existing) {
           skippedExisting++;
           urls.push(sourceUrl);
@@ -367,8 +371,8 @@ export class MartiguesMergeService {
 
     for (const sourceUrl of uniqueUrls) {
       try {
-        const detailHtml = await this.fetchHtml(sourceUrl);
-        const parsedRes = this.parseDetailResult(sourceUrl, detailHtml);
+        const parsedRes = this.previewCache.take(sourceUrl) ??
+          this.parseDetailResult(sourceUrl, await this.fetchHtml(sourceUrl));
         const detail = parsedRes.detail;
         if (!detail) {
           this.logger.warn(`martigues_parse_failed_apply url=${sourceUrl} reason=${parsedRes.reason}`);

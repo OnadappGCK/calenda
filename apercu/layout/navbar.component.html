@@ -1,0 +1,125 @@
+<header class="navbar" [class.expanded]="mobileOpen()" [class.signed]="auth.isLoggedIn()">
+  <div class="left">
+    <a class="brand" routerLink="/" aria-label="Calenda">
+      <img class="brandLogo" src="/assets/img/logo-calenda.webp" alt="" /><span>Calenda<b>Event</b></span>
+    </a>
+
+    <nav id="main-nav" class="tabs">
+      <a class="tab" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/" [routerLinkActiveOptions]="{exact:true}">{{ i18n.t('nav.home') }}</a>
+      <a class="tab" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/calendar">{{ i18n.t('nav.calendar') }}</a>
+      <a class="tab" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/news">{{ i18n.t('nav.news') }}</a>
+      <a class="tab" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/contact">{{ i18n.t('nav.contact') }}</a>
+    </nav>
+  </div>
+
+  <div class="right">
+    @if (!auth.isLoggedIn()) {
+      <button class="btn btnPrimary login" (click)="tryDemo()">Test admin</button>
+    } @else {
+      <a class="iconBtn" routerLink="/favorites" [attr.aria-label]="i18n.t('nav.favorites')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 7 0 12 7c5-7 15-2 9 5Z"/></svg></a>
+
+      <div class="notifWrapper" (click)="$event.stopPropagation()">
+        <button class="iconBtn notifBtn" type="button" (click)="toggleNotifMenu($event)" aria-label="Notifications">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0l2 7H3zM10 20q2 3 4 0"/></svg>
+          @if (notifCount() > 0) {
+            <span class="notifBadge">{{ notifCount() > 9 ? '9+' : notifCount() }}</span>
+          }
+        </button>
+
+        @if (notifMenuOpen()) {
+          <div class="notifMenu">
+            <div class="notifMenuHeader">Notifications</div>
+            @if (notifications().length === 0) {
+              <div class="notifEmpty">Aucune notification</div>
+            } @else {
+              @for (n of notifications(); track n.id) {
+                <button
+                  class="notifItem"
+                  [class.notifUnread]="n.active"
+                  type="button"
+                  (click)="onNotifClick(n, $event)"
+                >
+                  <span class="notifIcon">{{ n.type === 'FAVORITE_EVENT' ? '📅' : '💬' }}</span>
+                  <span class="notifText">{{ n.text }}</span>
+                </button>
+              }
+            }
+          </div>
+        }
+      </div>
+
+      @if (isAdmin()) {
+        <a
+          class="iconBtn accountExtra"
+          routerLink="/admin/accounts"
+          [attr.aria-label]="i18n.t('nav.manageAccounts')"
+          [title]="i18n.t('nav.manageAccounts')"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M5 21v-2a7 5 0 0 1 14 0v2"/></svg><span class="extraLabel">{{i18n.t('nav.manageAccounts')}}</span>
+        </a>
+      }
+
+      @if (isAdmin()) {
+        <a class="iconBtn accountExtra" routerLink="/admin/pending-events" [attr.aria-label]="i18n.t('nav.adminPending')">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><span class="extraLabel">{{i18n.t('nav.adminPending')}}</span>
+          @if (pendingCount() > 0) {
+            <span class="badge">{{ pendingCount() }}</span>
+          }
+        </a>
+      }
+
+      <a class="userPill" routerLink="/profile">
+        <span class="pillText">
+          <span class="hello">{{ i18n.t('nav.hello') }}</span>
+          <span class="name">{{ auth.user()?.pseudo }}</span>
+        </span>
+        <img class="pillAvatar" [src]="profileImageUrl(auth.user()?.profileImage)" alt="" />
+      </a>
+
+      <button class="iconBtn logoutBtn" type="button" (click)="auth.logout()" [attr.aria-label]="i18n.t('nav.logout')"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4H4v16h6M10 12h11m-5-5 5 5-5 5"/></svg><span class="extraLabel">{{i18n.t('nav.logout')}}</span></button>
+    }
+
+    <button
+      class="themeToggle"
+      type="button"
+      (click)="toggleTheme()"
+      [attr.aria-label]="darkTheme() ? i18n.t('nav.switchToLight') : i18n.t('nav.switchToDark')"
+      [title]="darkTheme() ? i18n.t('nav.switchToLight') : i18n.t('nav.switchToDark')"
+    >
+      @if (darkTheme()) { <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg> } @else { <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg> }
+    </button>
+
+    <div class="languageSelector" (click)="$event.stopPropagation()">
+      <button
+        class="languageToggle"
+        type="button"
+        (click)="toggleLanguageMenu($event)"
+        [attr.aria-label]="i18n.t('nav.languageMenu')"
+        [title]="i18n.t('nav.languageMenu')"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20"/></svg>{{ i18n.lang().toUpperCase() }}
+        <span class="chevron" aria-hidden="true">▾</span>
+      </button>
+
+      @if (languageMenuOpen()) {
+        <div class="languageMenu" role="menu" [attr.aria-label]="i18n.t('nav.languageMenu')">
+          @for (lang of i18n.availableLanguages; track lang.code) {
+            <button
+              class="languageOption"
+              type="button"
+              role="menuitem"
+              (click)="selectLanguage(lang.code, $event)"
+              [class.active]="isActiveLanguage(lang.code)"
+            >
+              <span class="flag" aria-hidden="true">{{ lang.flag }}</span>
+              <span class="langLabel">{{ lang.label }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+  <button class="burger" aria-controls="main-nav" [attr.aria-expanded]="mobileOpen()" aria-label="Menu" (click)="$event.stopPropagation(); mobileOpen.set(!mobileOpen()); languageMenuOpen.set(false); notifMenuOpen.set(false)">
+    @if (mobileOpen()) { <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg> } @else { <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg> }
+  </button>
+</header>

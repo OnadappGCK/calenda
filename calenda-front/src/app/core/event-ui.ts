@@ -149,6 +149,14 @@ export function categoryColor(category: string): string {
   }
 }
 
+/** Choose the higher contrast text for a solid badge. Calendar gradients use their own rule. */
+export function categoryBadgeText(category: string): string {
+  const luminance = relativeLuminance(categoryColor(category));
+  const whiteContrast = 1.05 / (luminance + 0.05);
+  const blackContrast = (luminance + 0.05) / 0.05;
+  return whiteContrast >= blackContrast ? '#ffffff' : '#000000';
+}
+
 export function categoryForegroundColor(category: string): string {
   const base = categoryColor(category);
   return relativeLuminance(base) > 0.58 ? '#0f172a' : '#ffffff';

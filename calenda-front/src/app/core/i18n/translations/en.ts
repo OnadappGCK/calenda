@@ -2,6 +2,7 @@ import { TranslationTree } from '../../i18n.types';
 
 export const en: TranslationTree = {
   nav: {
+    home: 'Home',
     calendar: 'Calendar',
     news: 'News',
     contact: 'Contact',
@@ -29,7 +30,8 @@ export const en: TranslationTree = {
     favorite: 'Favorite',
   },
   home: {
-    tagline: 'Events on the Cote Bleue and its surroundings.',
+    headline: 'Explore the',
+    tagline: 'Concerts, markets, walks and nights out around Martigues and the Côte Bleue.',
     openCalendar: 'Open calendar',
     seeNews: 'See news',
     featured: 'Featured',
@@ -58,6 +60,7 @@ export const en: TranslationTree = {
     aboutText: 'I created Calenda Event with a simple idea: to highlight the events that bring the Cote Bleue and its surroundings to life. Behind every concert, market, exhibition, evening out or local activity, there are people who invest themselves to enliven our territory. This site aims to make them more visible and to help everyone discover what is happening near them.',
   },
   calendar: {
+    proposeShort: 'Suggest',
     previous: 'Previous',
     next: 'Next',
     filters: 'Filters',

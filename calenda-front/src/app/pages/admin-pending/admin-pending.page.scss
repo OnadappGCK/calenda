@@ -454,3 +454,23 @@
   &:hover { background: #1e8449; }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 }
+
+.modalBackdrop { z-index: 1100; }
+.modal.mergeModal {
+  z-index: 1101;
+  max-height: 82dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  .mergeTop, .mergeTabs, .checks label { display:flex; align-items:center; gap:10px; }
+  .mergeTop { justify-content:space-between; margin-bottom:12px; }
+  h2 { margin:0; }
+  .mergeTabs { padding:4px; background:$surface-2; border-radius:24px; gap:2px; }
+  .mergeTabs button { flex:1; min-height:40px; border:0; border-radius:22px; background:transparent; color:inherit; font:inherit; font-size:clamp(12px,3vw,15px); cursor:pointer; padding:4px; }
+  .mergeTabs [aria-pressed=true] { background:#f6b317; color:#151931; font-weight:700; }
+  .simulation { margin:14px 0; padding:12px 14px; background:#fff6dc; color:#624000; border-radius:12px; font-size:14px; line-height:1.55; overflow-wrap:anywhere; }
+  .checks label { min-height:44px; font-size:14px; }
+  .checks input { width:18px; height:18px; flex:none; margin:0; accent-color:#efac12; }
+  .checks select { width:auto; padding:6px; }
+  .field { min-width:0; }
+  .actions { flex-wrap:wrap; }
+}
