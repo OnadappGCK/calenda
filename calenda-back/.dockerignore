@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+uploads
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example
+.git
+test

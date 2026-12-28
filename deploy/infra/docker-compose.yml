@@ -1,0 +1,104 @@
+name: infra
+
+# Stack d'infrastructure mutualisee entre tous les projets du VPS.
+# - nginx       : reverse proxy HTTP/HTTPS (seul service exposant des ports)
+# - postgres    : instance unique hebergeant une base par projet
+# - pgbackup    : dump quotidien de toutes les bases applicatives
+#
+# Certbot est invoque a la demande (docker compose run) par les scripts
+# deploy/scripts/init-letsencrypt.sh et certbot-renew.sh (cron).
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: infra-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - certbot_etc:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    networks:
+      - proxy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: infra-postgres
+    env_file: .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      db:
+        aliases:
+          - postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  pgbackup:
+    image: postgres:17-alpine
+    container_name: infra-pgbackup
+    env_file: .env
+    volumes:
+      - /srv/backups/postgres:/backups
+      - ./backup/pg-backup.sh:/pg-backup.sh:ro
+    networks:
+      - db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["sh", "/pg-backup.sh"]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  certbot:
+    image: certbot/certbot:v3.0.1
+    profiles: ["tools"]
+    volumes:
+      - certbot_etc:/etc/letsencrypt
+      - certbot_www:/var/www/certbot
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+  db:
+    external: true
+    name: db
+
+volumes:
+  pgdata:
+    name: infra_pgdata
+  certbot_etc:
+    name: infra_certbot_etc
+  certbot_www:
+    name: infra_certbot_www

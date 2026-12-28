@@ -1,0 +1,69 @@
+name: calenda
+
+# Stack applicative Calenda (environnement dev).
+# Prerequis : la stack infra (deploy/infra) et les reseaux externes
+# `proxy` et `db` doivent exister (voir deploy/scripts/infra.sh).
+#
+# Aucun port n'est publie : l'exposition se fait uniquement via
+# le reverse proxy nginx (reseau `proxy`).
+
+services:
+  back:
+    build: ./calenda-back
+    image: calenda-back:dev
+    container_name: calenda-back
+    env_file: ./calenda-back/.env
+    volumes:
+      - uploads_data:/app/uploads
+    networks:
+      - calenda   # communication interne front <-> back
+      - proxy     # accessible par le reverse proxy nginx
+      - db        # accessible par/a postgres
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  front:
+    build: ./calenda-front
+    image: calenda-front:dev
+    container_name: calenda-front
+    env_file: ./calenda-front/.env
+    networks:
+      - calenda
+      - proxy
+    depends_on:
+      back:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  calenda:
+    internal: true
+  proxy:
+    external: true
+  db:
+    external: true
+
+volumes:
+  uploads_data:
+    name: calenda_uploads

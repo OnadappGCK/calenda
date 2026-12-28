@@ -14,8 +14,13 @@ async function bootstrap() {
 
   app.use('/uploads', express.static(join(process.cwd(), 'uploads')));
 
+  // IP réelle du client derrière le reverse proxy (throttling, logs).
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
+
+  // En déploiement, restreindre via CORS_ORIGIN (origines séparées par des virgules).
+  const corsOrigin = process.env.CORS_ORIGIN?.trim();
   app.enableCors({
-    origin: true,
+    origin: corsOrigin ? corsOrigin.split(',').map((o) => o.trim()) : true,
     credentials: true,
   });
   app.useGlobalPipes(
