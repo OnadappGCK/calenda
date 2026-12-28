@@ -12,7 +12,21 @@ export class MailService {
     const user = this.configService.get<string>('SMTP_USER') ?? '';
     const pass = this.configService.get<string>('SMTP_PASS') ?? '';
     const from = this.configService.get<string>('SMTP_FROM') ?? user;
-    return { host, port, user, pass, from };
+    const secure =
+      (this.configService.get<string>('SMTP_SECURE') ?? '').toLowerCase() === 'true' ||
+      port === 465;
+    return { host, port, user, pass, from, secure };
+  }
+
+  private createTransport() {
+    const { host, port, user, pass, secure } = this.getTransportConfig();
+    return nodemailer.createTransport({
+      host,
+      port,
+      secure,
+      requireTLS: !secure,
+      auth: { user, pass },
+    });
   }
 
   async sendVerificationCode(to: string, code: string, context: 'register' | 'email_change' | 'password_change' | 'email_verify') {
@@ -23,13 +37,7 @@ export class MailService {
       return;
     }
 
-    const transport = nodemailer.createTransport({
-      host,
-      port,
-      secure: false,
-      requireTLS: true,
-      auth: { user, pass },
-    });
+    const transport = this.createTransport();
 
     const labelByContext: Record<string, string> = {
       register: 'création de compte',
@@ -58,13 +66,7 @@ export class MailService {
       return;
     }
 
-    const transport = nodemailer.createTransport({
-      host,
-      port,
-      secure: false,
-      requireTLS: true,
-      auth: { user, pass },
-    });
+    const transport = this.createTransport();
 
     await transport.sendMail({ from, to, subject, text, html });
   }
@@ -78,13 +80,7 @@ export class MailService {
       return;
     }
 
-    const transport = nodemailer.createTransport({
-      host,
-      port,
-      secure: false,
-      requireTLS: true,
-      auth: { user, pass },
-    });
+    const transport = this.createTransport();
 
     await transport.sendMail({
       from,
