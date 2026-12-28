@@ -62,6 +62,7 @@ export class EventsService {
     const qb = this.eventsRepo
       .createQueryBuilder('event')
       .select('event.ville', 'ville')
+      .addSelect('LOWER(event.ville)', 'ville_lc')
       .distinct(true)
       .where('event.ville IS NOT NULL')
       .andWhere("TRIM(event.ville) != ''");
