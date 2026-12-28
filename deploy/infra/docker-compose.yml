@@ -66,6 +66,8 @@ services:
     volumes:
       - /srv/backups/postgres:/backups
       - ./backup/pg-backup.sh:/pg-backup.sh:ro
+      - calenda_prod_uploads:/data/uploads/calenda_prod:ro
+      - calenda_dev_uploads:/data/uploads/calenda_dev:ro
     networks:
       - db
     depends_on:
@@ -102,3 +104,7 @@ volumes:
     name: infra_certbot_etc
   certbot_www:
     name: infra_certbot_www
+  calenda_prod_uploads:
+    external: true
+  calenda_dev_uploads:
+    external: true

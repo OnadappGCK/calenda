@@ -30,6 +30,18 @@ backup_all() {
             rm -f "$file"
         fi
     done
+
+    # Volumes d'uploads montes en lecture seule sous /data/uploads/<nom>
+    for vol in /data/uploads/*/; do
+        [ -d "$vol" ] || continue
+        name="$(basename "$vol")"
+        dir="/backups/uploads"
+        mkdir -p "$dir"
+        file="$dir/${name}-${ts}.tgz"
+        echo "[pg-backup] $(date -Iseconds) archive uploads $name -> $file"
+        tar -czf "$file" -C "$vol" . 2>/dev/null || rm -f "$file"
+        find "$dir" -name "${name}-*.tgz" -mtime "+$RETENTION_DAYS" -delete
+    done
 }
 
 echo "[pg-backup] demarrage — intervalle ${INTERVAL}s, retention ${RETENTION_DAYS}j"

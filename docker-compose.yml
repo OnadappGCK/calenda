@@ -1,24 +1,27 @@
-name: calenda
+name: calenda-dev
 
-# Stack applicative Calenda (environnement dev).
-# Prerequis : la stack infra (deploy/infra) et les reseaux externes
-# `proxy` et `db` doivent exister (voir deploy/scripts/infra.sh).
+# Stack de developpement (workspace Windsurf, branche dev).
+# Preview locale uniquement : les ports sont publies sur 127.0.0.1
+# (acces via tunnel SSH / port-forward Windsurf), jamais exposes
+# publiquement. La production tourne dans /srv/calenda (projet calendaprod).
 #
-# Aucun port n'est publie : l'exposition se fait uniquement via
-# le reverse proxy nginx (reseau `proxy`).
+#   front  -> http://127.0.0.1:4000
+#   back   -> http://127.0.0.1:3000/api
+#   base   -> calenda_dev (instance postgres mutualisee)
 
 services:
   back:
     build: ./calenda-back
     image: calenda-back:dev
-    container_name: calenda-back
+    container_name: calenda-dev-back
     env_file: ./calenda-back/.env
+    ports:
+      - "127.0.0.1:3000:3000"
     volumes:
       - uploads_data:/app/uploads
     networks:
-      - calenda   # communication interne front <-> back
-      - proxy     # accessible par le reverse proxy nginx
-      - db        # accessible par/a postgres
+      - calenda
+      - db
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -35,11 +38,12 @@ services:
   front:
     build: ./calenda-front
     image: calenda-front:dev
-    container_name: calenda-front
+    container_name: calenda-dev-front
     env_file: ./calenda-front/.env
+    ports:
+      - "127.0.0.1:4000:4000"
     networks:
       - calenda
-      - proxy
     depends_on:
       back:
         condition: service_healthy
@@ -58,12 +62,9 @@ services:
 
 networks:
   calenda:
-    internal: true
-  proxy:
-    external: true
   db:
     external: true
 
 volumes:
   uploads_data:
-    name: calenda_uploads
+    name: calenda_dev_uploads
