@@ -1,0 +1,70 @@
+name: calenda-dev
+
+# Stack de developpement (workspace Windsurf, branche dev).
+# Preview locale uniquement : les ports sont publies sur 127.0.0.1
+# (acces via tunnel SSH / port-forward Windsurf), jamais exposes
+# publiquement. La production tourne dans /srv/calenda (projet calendaprod).
+#
+#   front  -> http://127.0.0.1:4000
+#   back   -> http://127.0.0.1:3000/api
+#   base   -> calenda_dev (instance postgres mutualisee)
+
+services:
+  back:
+    build: ./calenda-back
+    image: calenda-back:dev
+    container_name: calenda-dev-back
+    env_file: ./calenda-back/.env
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - uploads_data:/app/uploads
+    networks:
+      - calenda
+      - db
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  front:
+    build: ./calenda-front
+    image: calenda-front:dev
+    container_name: calenda-dev-front
+    env_file: ./calenda-front/.env
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks:
+      - calenda
+    depends_on:
+      back:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:4000').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  calenda:
+  db:
+    external: true
+
+volumes:
+  uploads_data:
+    name: calenda_dev_uploads

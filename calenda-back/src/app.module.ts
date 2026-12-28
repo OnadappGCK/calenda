@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { join } from 'path';
 import { ConfigModule } from '@nestjs/config';
 import { ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
@@ -58,6 +59,7 @@ import { UserNotification } from './notifications/user-notification.entity';
             username: config.get<string>('DB_USER') ?? 'postgres',
             password: config.get<string>('DB_PASS') ?? '',
             database: config.get<string>('DB_NAME') ?? 'calenda',
+            schema: config.get<string>('DB_SCHEMA') ?? 'public',
             entities: [
               User,
               Event,
@@ -75,6 +77,9 @@ import { UserNotification } from './notifications/user-notification.entity';
               UserNotification,
             ],
             synchronize,
+            migrations: [join(__dirname, '/migrations/*{.ts,.js}')],
+            migrationsRun:
+              (config.get<string>('DB_RUN_MIGRATIONS') ?? 'false').toLowerCase() === 'true',
             uuidExtension: 'pgcrypto' as const,
             installExtensions: true,
           };
