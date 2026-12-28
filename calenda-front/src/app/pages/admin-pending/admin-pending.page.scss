@@ -455,8 +455,8 @@
   &:disabled { opacity: 0.6; cursor: not-allowed; }
 }
 
-.modalBackdrop { z-index: 1100; }
-.modal { z-index: 1101; }
+.modalBackdrop { z-index: 1; }
+.modal { z-index: 2; }
 .modal.mergeModal {
   max-height: 82dvh;
   overflow: auto;
