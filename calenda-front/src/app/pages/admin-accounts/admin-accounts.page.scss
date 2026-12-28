@@ -199,10 +199,12 @@
   position: fixed;
   inset: 0;
   background: $backdrop-1;
+  z-index: 1100;
 }
 
 .modal {
   position: fixed;
+  z-index: 1101;
   top: 10vh;
   left: 50%;
   transform: translateX(-50%);

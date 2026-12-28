@@ -456,8 +456,8 @@
 }
 
 .modalBackdrop { z-index: 1100; }
+.modal { z-index: 1101; }
 .modal.mergeModal {
-  z-index: 1101;
   max-height: 82dvh;
   overflow: auto;
   overscroll-behavior: contain;
